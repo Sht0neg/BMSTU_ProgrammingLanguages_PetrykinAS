@@ -56,18 +56,31 @@ class lexer:
             self.to_new_symbol()
 
     def skip_block_comment(self):
-        end = self.text.find("*/", self.cur_symbol + 2)
-        if end == -1:
-            raise LexError("незакрытый блочный комментарий", self.cur_string, self.cur_column)
+        depth = 1                       
+        i = self.cur_symbol + 2         
 
-        skipped = self.text[self.cur_symbol : end + 2]
+        while i < len(self.text) and depth > 0:
+            if self.text[i:i + 2] == "/*":
+                depth += 1              
+                i += 2
+            elif self.text[i:i + 2] == "*/":
+                depth -= 1              
+                i += 2
+            else:
+                i += 1
+
+        if depth > 0:                  
+            raise LexError("незакрытый блочный комментарий",
+                        self.cur_string, self.cur_column)
+
+        skipped = self.text[self.cur_symbol:i]
         skipped_strings = skipped.count("\n")
         if skipped_strings:
             self.cur_string += skipped_strings
             self.cur_column = len(skipped) - skipped.rfind("\n")
         else:
             self.cur_column += len(skipped)
-        self.cur_symbol = end + 2
+        self.cur_symbol = i
 
 
     def read_operator(self) -> Token:

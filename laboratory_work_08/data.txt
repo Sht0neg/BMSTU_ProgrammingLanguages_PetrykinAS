@@ -1,0 +1,6 @@
+Compaq;7036
+IBM;6081
+Packard Bell;4247
+NEC;3587
+Apple;2995
+Другие;44459

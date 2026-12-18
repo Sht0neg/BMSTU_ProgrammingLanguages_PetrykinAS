@@ -1,17 +1,10 @@
-from math import *
+x = float(input('Введите x: '))
+y = float(input('Введите y: '))
 
-try:
-    x = float(input("Введите x: "))
-    y = float(input("Введите y: "))
-
-    # y = -x**2 + 2 y = 0.5x x = -sqrt(-y + 2) x = 2y
-    if y <= 0 and -sqrt(-y + 2) <= 2 * y:
-        print("Попал!")
-    elif y > 0 and 2 * y <= sqrt(-y + 2):
-        print("Попал!")
-    else:
-        print("Не попал!")   
-
-except ValueError:
-    print("Ошибка")
+if x >= 0 and y >= 0 and y <= x and y <= 2 - x * x:
+    print(f"Точка ({x:.2f}; {y:.2f}) попадает в область.")
+elif x <= 0 and y <= 0 and y >= x and y <= 2 - x * x:
+   print(f"Точка ({x:.2f}; {y:.2f}) попадает в область.")
+else:
+    print(f"Точка ({x:.2f}; {y:.2f}) не попадает в область.")
 
