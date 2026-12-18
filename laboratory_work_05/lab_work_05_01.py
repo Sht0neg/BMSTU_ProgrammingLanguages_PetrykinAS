@@ -1,8 +1,6 @@
 from random import randint
 
-n, m = map(int, input("Введите размер матрицы (NxM): ").split("x"))
-
-def fill_matrix(n: int, m: int = 0) -> list:
+def fill_matrix(n: int, m: int) -> list:
     matrix = [[randint(-10, 10) for j in range(m)] for i in range(n)]
     return matrix
 
@@ -23,8 +21,14 @@ def print_matrix(matrix: list) -> None:
             print(f"{j:3}", end="  ")
         print("\n")
 
-matrix = fill_matrix(n, m)
-print_matrix(matrix)
-print("Матрица отсортированная по строкам с возрастающим кол-вом повторяющихся элементов\n")
-print_matrix(sorted_matrix_by_count_of_reapeted_elements(matrix))
-print(f"Первый столбец со всеми не отрицательными элементами: {first_positive_string_of_matrix(matrix, n, m)}")
+def matrix_to_string(matrix: list) -> str:
+    return "".join(["  ".join([f"{j:3}" for j in i]) + "\n" for i in matrix])
+
+if __name__ == "__main__":
+    n, m = map(int, input("Введите размер матрицы (NxM): ").split("x"))
+    matrix = fill_matrix(n, m)
+    print_matrix(matrix)
+    print(matrix_to_string(matrix))
+    print("Матрица отсортированная по строкам с возрастающим кол-вом повторяющихся элементов\n")
+    print_matrix(sorted_matrix_by_count_of_reapeted_elements(matrix))
+    print(f"Первый столбец со всеми не отрицательными элементами: {first_positive_string_of_matrix(matrix, n, m)}")
